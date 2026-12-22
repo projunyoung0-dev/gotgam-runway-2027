@@ -7,6 +7,8 @@
 플레이어는 **곶감**이 되어, 자신을 무서워하는 호랑이 앞에서 숨을 크게 들이쉬고 **"곶감이다!"**를 외쳐 3밤을 버팁니다.
 
 - **상태:** 플레이 가능한 프로토타입 v0.9 (타이틀 → 인트로 → 3밤 → 새벽 엔딩 / 게임오버 / 재시도까지 전 루프 검증 완료)
+- **▶ 라이브 데모 (GitHub Pages, 무료·로그인 불필요):** https://projunyoung0-dev.github.io/gotgam-runway-2027/ — 폰에서 열어 바로 플레이 가능
+- **소스 저장소:** https://github.com/projunyoung0-dev/gotgam-runway-2027 (public · `main`)
 - **제출 여부:** ❌ **아직 aif.runway.com에 제출하지 않음** (검증·기획·프로토타입 단계)
 - **외부 결제:** 0원 (외부 유료 API·유료 크레딧·유료 에셋 없음)
 
@@ -49,6 +51,7 @@ python3 -m http.server 8000
 projects/runway-game-2027/
 ├── index.html                  # 게임 전체 (단일 HTML, 외부 JS 라이브러리 0개)
 ├── README.md                   # 이 문서
+├── .gitignore                  # tests/·screenshots/ 등 배포 제외 (GitHub 저장소에만 적용)
 ├── assets/
 │   ├── bg_night.jpg            # AI 생성 배경 (한옥 마을 · 밤 · 감나무 · 곶감 건조대) 1600px
 │   ├── fear_dokkaebi.jpg       # AI 생성 '공포의 형상' 6종 (도깨비)
@@ -120,31 +123,21 @@ projects/runway-game-2027/
 
 ---
 
-## 5. GitHub Pages에 0원 배포하기 (⚠️ 아직 배포·push 안 함)
+## 5. GitHub Pages 배포 (✅ 2026-12-23 완료 · 0원)
 
-> 이 폴더는 **로컬에만** 있습니다. 공개 게시는 사용자(최준영님)의 결정이므로 대신 push하지 않았습니다.
-> GitHub 계정 연결은 `@projunyoung0-dev`로 되어 있습니다.
+- **저장소:** https://github.com/projunyoung0-dev/gotgam-runway-2027 (public, `main`)
+- **라이브 URL:** https://projunyoung0-dev.github.io/gotgam-runway-2027/ (GitHub Pages · `main` / root · HTTPS)
+- **저장소에 올린 것:** `index.html`, `assets/` 11개(이미지 7 · 음악 2 · 음성 2), `README.md`
+- **저장소에서 뺀 것(`.gitignore`):** `tests/`(로컬 재현용 Playwright 스크립트), `screenshots/`(로컬 검증용 13장 — 약 11MB). `tests/README.md`의 실행법은 로컬 폴더에서 그대로 사용합니다.
+- **배포 검증(2026-12-23 KST, 라이브 실측):** HTTP 200 · `assets/` 11개 전부 HTTP 200(404 0) · 데스크톱 1280×720 타이틀→플레이→차징·발사 동작 · 모바일 390×844 터치 탭 모드 차징 동작 · 콘솔 에러 0 · 실패 요청 0 · 폰트 로드 정상.
+- **제출 폼 Game link:** 위 라이브 URL을 그대로 사용.
 
-가장 쉬운 방법(웹 UI, 명령어 없이):
-1. GitHub에서 새 저장소 생성 — 이름 예: `gotgam-runway-2027`, **Public**.
-2. 저장소 → **Add file → Upload files** → `index.html`, `README.md`, `assets/` 폴더(안의 파일 전체)를 드래그해서 업로드 → Commit.
-3. 저장소 → **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/(root)` → Save**.
-4. 1~2분 뒤 `https://projunyoung0-dev.github.io/gotgam-runway-2027/` 접속 확인 (시크릿 창·폰에서도 확인).
-5. 이 URL을 제출 폼의 **Game link**에 넣습니다.
-
-명령어로 하는 방법:
 ```bash
+# 나중에 이 폴더에서 수정 후 다시 올릴 때
 cd projects/runway-game-2027
-git init -b main
-git add index.html README.md assets screenshots
-git commit -m "GOTGAM!! — Runway AI Festival 2027 Gaming prototype v0.9"
-git remote add origin https://github.com/projunyoung0-dev/gotgam-runway-2027.git
-git push -u origin main
-# GitHub → Settings → Pages → Deploy from a branch → main / root
+git add -A && git commit -m "..." && git push origin main
+# GitHub Pages가 main 푸시를 자동 반영합니다 (보통 30~90초).
 ```
-> `screenshots/`는 용량(약 10MB)이 있으니 Pages에는 `assets/`·`index.html`만 올려도 됩니다(스크린샷은 제출 폼의 Additional media 링크용으로 Drive/저장소 아무 곳이나).
-
-**배포 체크:** 시크릿 창에서 로드 · 콘솔 에러 0 · 폰 가로에서 플레이 · 소리 on · 공유 링크가 로그인 없이 열림 · `index.html`의 상대경로(`assets/...`) 그대로 동작.
 
 ---
 
