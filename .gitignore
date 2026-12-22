@@ -1,0 +1,7 @@
+# 배포에 필요 없는 로컬 테스트/스크린샷
+tests/
+screenshots/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
